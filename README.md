@@ -35,14 +35,32 @@ The project has the following files and directories:
 1. Implement your library within `src`. Add tests if you take pride in being a developer
 2. Modify `package.json` – update `name`, `version`, `author` and any other relevant fields
 3. Update `README.md`
-4. `npm publish`. You will have to login to npm if you aren't already logged in
-5. Profit!
+## Publishing
+
+Follow `__docs__/RUNBOOK_version-bump-and-release.md`.
+
+### Increment version
+
+```bash
+npm run version:patch   # or version:minor / version:major
+```
+
+### Publish to npm
+
+Push the version tag. GitHub Actions publishes via trusted publishing
+(`.github/workflows/publish.yml`). Do not run `npm publish` locally.
+
+```bash
+git push && git push --tags
+npm view @rulecms/client version
+```
 
 ## Commands
 
 - `npm run typecheck`: Checks code within `src` for TypeScript issues. No artifacts are generated
 - `npm test`: Single test run using Vitest
+- `npm run lint`: ESLint
 - `npm run test:watch`: Watch mode. Runs all test suites and reruns them when there are changes
 - `npm run build`: Compiles `src` into CommonJS and ES modules (along with TypeScript declaration files) into the `dist` directory
-- `npm run verify`: Run typechecks + tests + build. Suitable when developing and in CI environments to ensure all checks are valid
+- `npm run verify`: Run tests + lint + typecheck + build
 - `npm run clean`: Deletes the `dist` directory

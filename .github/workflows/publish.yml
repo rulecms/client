@@ -1,0 +1,30 @@
+# Publishes to npm via trusted publishing (OIDC). No NPM_TOKEN.
+# npm package settings must list this file as the trusted publisher:
+#   GitHub org: rulecms
+#   Repository: client
+#   Workflow filename: publish.yml
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm publish --access public
+        env:
+          NPM_CONFIG_PROVENANCE: 'false'

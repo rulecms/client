@@ -1,0 +1,29 @@
+---
+description: Run builds outside the agent sandbox — bundler builds hang forever inside it
+alwaysApply: true
+---
+
+# Never run a build inside the tool sandbox
+
+Bundler and framework builds hang **indefinitely** in the agent's tool sandbox.
+Always pass `required_permissions: ["all"]` when running one.
+
+```
+# ❌ hangs forever — no error and no timeout
+Shell(command: "npm run build")
+
+# ✅ the same build, unsandboxed
+Shell(command: "npm run build", required_permissions: ["all"])
+```
+
+## What this covers
+
+- `npm run build` — tsup
+- `npm run verify`, `npm run release`
+
+## What is fine sandboxed
+
+`npm test` (vitest), `npm run lint` (eslint), `npm run typecheck` (tsc), `git`,
+`node -e`, file listing.
+
+Do **not** pipe a build through `tail` or `head`. Let build output stream.
