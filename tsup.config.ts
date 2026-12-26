@@ -9,7 +9,7 @@ export default defineConfig({
   cjsInterop: true,
   outExtension({ format }) {
     return {
-      js: format === 'esm' ? '.mjs' : '.js',
+      js: format === 'esm' ? '.js' : '.cjs',
     };
   },
 });
